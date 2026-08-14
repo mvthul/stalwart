@@ -100,13 +100,13 @@ impl ManagementApi for Server {
                 const SCHEMA_HASH: &str =
                     include_str!("../../../../resources/schema/schema.json.sha256");
 
-                if path.get(1).is_some_and(|hash| hash == &SCHEMA_HASH) {
+                if path.get(1).is_some_and(|hash| hash == &SCHEMA_HASH.trim()) {
                     Ok(Resource::new("application/json", SCHEMA_JSON.to_vec())
                         .into_http_response()
                         .with_immutable_cache()
                         .with_header(CONTENT_ENCODING, "gzip"))
                 } else {
-                    Ok(HttpResponse::redirect(format!("/api/schema/{SCHEMA_HASH}")))
+                    Ok(HttpResponse::redirect(format!("/api/schema/{}", SCHEMA_HASH.trim())))
                 }
             }
             "token" => {
