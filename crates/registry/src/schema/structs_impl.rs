@@ -4765,7 +4765,7 @@ impl RegistryJsonPropertyPatch for CalendarAlarm {
 
 impl ObjectImpl for CalendarScheduling {
     const FLAGS: u64 = OBJ_SINGLETON;
-    const VERSION: u8 = 0;
+    const VERSION: u8 = 1;
     const OBJECT: ObjectType = ObjectType::CalendarScheduling;
 
     fn validate(&self, errors: &mut Vec<ValidationError>) -> bool {
@@ -4806,11 +4806,11 @@ impl Pickle for CalendarScheduling {
         self.http_rsvp_link_expiry.pickle(out);
         self.http_rsvp_url.pickle(out);
         self.auto_add_invitations.pickle(out);
-        self.allow_alias_invitations.pickle(out);
         self.itip_max_size.pickle(out);
         self.max_recipients.pickle(out);
         self.email_template.pickle(out);
         self.http_rsvp_template.pickle(out);
+        self.allow_alias_invitations.pickle(out);
     }
 
     fn unpickle(stream: &mut crate::pickle::PickledStream<'_>) -> Option<Self> {
@@ -4820,11 +4820,13 @@ impl Pickle for CalendarScheduling {
         this.http_rsvp_link_expiry = Pickle::unpickle(stream)?;
         this.http_rsvp_url = Pickle::unpickle(stream)?;
         this.auto_add_invitations = Pickle::unpickle(stream)?;
-        this.allow_alias_invitations = Pickle::unpickle(stream)?;
         this.itip_max_size = Pickle::unpickle(stream)?;
         this.max_recipients = Pickle::unpickle(stream)?;
         this.email_template = Pickle::unpickle(stream)?;
         this.http_rsvp_template = Pickle::unpickle(stream)?;
+        if stream.version() >= 1 {
+            this.allow_alias_invitations = Pickle::unpickle(stream)?;
+        }
         Some(this)
     }
 }
